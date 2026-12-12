@@ -1,5 +1,10 @@
 # AtomSpectra → ESP32-S3 → Web UI
 
+> **Unofficial project.** Not affiliated with, endorsed, sponsored or approved by KB Radar.
+> Atom Spectra is a designation of its owner; used here only to identify compatibility.
+
+> **Not a measuring instrument.** This software and devices built with it are not a verified (legally calibrated) measuring instrument. Readings are for information only and are not grounds for official compliance conclusions.
+
 > ## ⚠️ This repository is archived
 >
 > Active development and support have moved to **[atomspectra-waterfall-esp32](https://github.com/VibeEngineering-LLC/atomspectra-waterfall-esp32)**.
@@ -102,7 +107,7 @@ Headers with calibration coefficients, serial number, and timing:
 ## What you need
 
 **Hardware:**
-- **ESP32-S3-DevKitC-1 N16R8** (16 MB Flash, 8 MB PSRAM) — it must be the S3 with USB OTG ([buy on Ozon](https://ozon.ru/t/BYG7CO2))
+- **ESP32-S3-DevKitC-1 N16R8** (16 MB Flash, 8 MB PSRAM) — it must be the S3 with USB OTG ([Espressif board guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html))
 - **USB-C OTG cable** — from the ESP32-S3 (host) to the spectrometer (device)
 - A **KB Radar "Atom Spectra"** spectrometer (with a USB port, FTDI FT232R inside)
 - A USB cable for flashing the ESP (via the UART port, not OTG)

@@ -159,8 +159,10 @@ Exchange runs over a virtual COM port, `8 N 1`, binary protocol **shproto**.
   the following byte back.
 - **CRC16:** Modbus algorithm (polynomial `0xA001`), computed over `cmd + payload`.
 
-> The reference parser implementation (`shproto.c` / `shproto.h`) ships with the manufacturer
-> documentation. In this project it lives in `components/shproto/`.
+> The packet format and the reference parser are described in the manufacturer's document
+> (see "Sources"). `components/shproto/` is a separate implementation of the same format:
+> function and constant names follow the document, the implementation (CRC, structure,
+> receive logic) differs.
 
 ### Command codes (packet level)
 
@@ -177,19 +179,7 @@ Exchange runs over a virtual COM port, `8 N 1`, binary protocol **shproto**.
 - `data[2:]` — bins, each uint32 LE. Bin count: `(len − 2) / 4`.
 - Full spectrum: `HISTOGRAM_SIZE = 8192` channels.
 
-```c
-if (packet.cmd == 0x01) {                 // histogram
-    uint16_t offset = *(uint16_t*)&packet.data[0];
-    if (offset == 0) hist_width = 0;
-    uint8_t *p = &packet.data[2];
-    int count = (packet.len - 2) / 4;
-    for (int i = 0; i < count; i++) {
-        int idx = offset + i;
-        if (idx < HISTOGRAM_SIZE)
-            hist[idx] = p[i*4] | (p[i*4+1]<<8) | (p[i*4+2]<<16) | (p[i*4+3]<<24);
-    }
-}
-```
+Parsing: see `main/spectrum.c`.
 
 ### Status packet (`cmd 0x04`)
 

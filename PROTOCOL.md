@@ -159,8 +159,9 @@ TC OFF TCpot OFF Tco [0 0 … 0] TP 1000 PileUp [] PileUpThr 8192
   следующий байт обратно.
 - **CRC16:** алгоритм Modbus (полином `0xA001`), считается по `cmd + payload`.
 
-> Эталонная реализация парсера (`shproto.c` / `shproto.h`) входит в документацию производителя.
-> В этом проекте — `components/shproto/`.
+> Формат пакета и эталонный парсер описаны в документе изготовителя (см. «Источники»).
+> `components/shproto/` — отдельная реализация того же формата: имена функций и констант
+> совпадают с принятыми в документе, реализация (CRC, структура, логика приёма) отличается.
 
 ### Коды команд (пакетный уровень)
 
@@ -177,19 +178,7 @@ TC OFF TCpot OFF Tco [0 0 … 0] TP 1000 PileUp [] PileUpThr 8192
 - `data[2:]` — бины, каждый uint32 LE. Число бинов: `(len − 2) / 4`.
 - Полный спектр: `HISTOGRAM_SIZE = 8192` каналов.
 
-```c
-if (packet.cmd == 0x01) {                 // гистограмма
-    uint16_t offset = *(uint16_t*)&packet.data[0];
-    if (offset == 0) hist_width = 0;
-    uint8_t *p = &packet.data[2];
-    int count = (packet.len - 2) / 4;
-    for (int i = 0; i < count; i++) {
-        int idx = offset + i;
-        if (idx < HISTOGRAM_SIZE)
-            hist[idx] = p[i*4] | (p[i*4+1]<<8) | (p[i*4+2]<<16) | (p[i*4+3]<<24);
-    }
-}
-```
+Разбор: `main/spectrum.c`.
 
 ### Пакет статуса (`cmd 0x04`)
 

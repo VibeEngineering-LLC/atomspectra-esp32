@@ -1,5 +1,15 @@
 # AtomSpectra → ESP32-S3 → Web UI
 
+> **Unofficial project.** Not affiliated with, endorsed, sponsored or approved by KB Radar.
+> Atom Spectra is a designation of its owner; used here only to identify compatibility.
+>
+> **Неофициальный проект.** Не связан с компанией КБ Радар и не одобрен, не спонсирован ею.
+> Atom Spectra — обозначение его владельца; используется только для указания совместимости.
+
+> **Not a measuring instrument.** This software and devices built with it are not a verified (legally calibrated) measuring instrument. Readings are for information only and are not grounds for official compliance conclusions.
+>
+> **Не средство измерений.** Это программное обеспечение и устройства на его основе не являются средством измерений, прошедшим поверку. Показания носят справочный характер и не служат основанием для официальных заключений о соответствии нормативам.
+
 > ## ⚠️ Репозиторий в архиве
 >
 > Активная разработка и поддержка переехали в **[atomspectra-waterfall-esp32](https://github.com/VibeEngineering-LLC/atomspectra-waterfall-esp32)**.
@@ -102,7 +112,7 @@ Web UI открывается в браузере по адресу `http://<IP-
 ## Что нужно
 
 **Железо:**
-- **ESP32-S3-DevKitC-1 N16R8** (16 MB Flash, 8 MB PSRAM) — нужен именно S3 с USB OTG ([купить на Ozon](https://ozon.ru/t/BYG7CO2))
+- **ESP32-S3-DevKitC-1 N16R8** (16 MB Flash, 8 MB PSRAM) — нужен именно S3 с USB OTG ([описание платы у Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html))
 - **USB-C OTG кабель** — от ESP32-S3 (host) к спектрометру (device)
 - Спектрометр **KB Radar «Atom Spectra»** (с USB-портом, внутри FTDI FT232R)
 - USB-кабель для прошивки ESP (через UART-порт, не OTG)
